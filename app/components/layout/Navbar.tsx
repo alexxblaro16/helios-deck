@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router";
 import { motion } from "framer-motion";
 import { useI18n, type Locale } from "../../i18n";
+import { ThemeSelector } from "./ThemeSelector";
 
 type Props = {
   locale: Locale;
@@ -72,10 +73,14 @@ export function Navbar({ locale, user }: Props) {
 
         {/* Acciones */}
         <div className="flex items-center gap-2">
+          {/* Selector de tema planetario (oculto en mobile pequeno) */}
+          <div className="hidden lg:flex items-center mr-1 pr-2 border-r border-white/10">
+            <ThemeSelector />
+          </div>
           {/* Language switcher: cambia URL sin recargar */}
           <Link
             to={switchPath}
-            className="text-xs font-mono uppercase tracking-widest border border-white/15 rounded-md px-2 py-1 hover:border-cyan-300/60 hover:text-cyan-300 transition-colors"
+            className="text-xs font-mono uppercase tracking-widest border border-white/15 rounded-md px-2 py-1 hover:border-saber-blue/60 hover:text-saber-blue transition-colors"
             aria-label={t.nav.language}
             prefetch="intent"
           >
@@ -85,7 +90,7 @@ export function Navbar({ locale, user }: Props) {
             <div className="hidden sm:flex items-center gap-2">
               <span className="text-xs text-gray-400">
                 {t.auth.loggedInAs}{" "}
-                <span className="text-cyan-300">{user.name}</span>
+                <span className="text-saber-blue">{user.name}</span>
               </span>
               <form method="post" action={`/${locale}/logout`}>
                 <button type="submit" className="btn-outline-neon">
