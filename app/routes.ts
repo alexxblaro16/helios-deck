@@ -10,6 +10,7 @@ import {
 // Las rutas /api/* son resource routes que devuelven JSON al cliente (React Query).
 export default [
   index("routes/root-redirect.tsx"),
+  route("api/healthz", "routes/api.healthz.tsx"),
   route("api/iss", "routes/api.iss.tsx"),
   route("api/earthquakes", "routes/api.earthquakes.tsx"),
   route("api/solar", "routes/api.solar.tsx"),
