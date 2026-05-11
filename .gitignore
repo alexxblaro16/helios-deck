@@ -5,3 +5,6 @@
 # React Router
 /.react-router/
 /build/
+
+# Scripts auxiliares de Claude (no parte del entregable)
+/COMANDOS CLAUDE/
