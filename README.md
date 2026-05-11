@@ -8,6 +8,34 @@ Espacial Internacional.
 Proyecto individual para la asignatura **Desarrollo Web · Front-End I**
 (UDIT, 2026), entregado por Alejandro Blanco.
 
+## Track
+
+- [ ] A — Declarative SPA
+- [x] **B — Framework Mode SSR**
+
+## Live demo
+
+🔗 **https://helios-deck-liard.vercel.app**
+
+Credenciales demo:
+
+```
+email:    demo@helios.deck
+password: demo123
+```
+
+El registro es libre — los usuarios viven en memoria del servidor.
+
+## APIs used
+
+| Fuente | Endpoint | Tipo | Refresco |
+|--------|----------|------|----------|
+| USGS Earthquake | `earthquake.usgs.gov/.../summary/all_day.geojson` | GeoJSON eventos | React Query 60 s |
+| NOAA SWPC plasma | `services.swpc.noaa.gov/products/solar-wind/plasma-2-hour.json` | Series temporales | React Query 60 s |
+| NOAA SWPC Kp | `services.swpc.noaa.gov/products/noaa-planetary-k-index.json` | Series temporales | React Query 60 s |
+| NASA DONKI | `api.nasa.gov/DONKI/FLR` + `/CME` | Lista de eventos | SSR + revalidate |
+| Where the ISS at? | `api.wheretheiss.at/v1/satellites/25544` | Posición en vivo | React Query 5 s |
+
 ---
 
 ## Stack
