@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Paleta cyberpunk-space */
+  --color-space-950: #03040a;
+  --color-space-900: #070a18;
+  --color-space-800: #0c1226;
+  --color-space-700: #131a36;
+  --color-space-600: #1d2750;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-violet: #a855f7;
+  --color-neon-pink: #ec4899;
+  --color-neon-amber: #fbbf24;
+  --color-neon-emerald: #34d399;
+}
+
+html,
+body {
+  background-color: var(--color-space-950);
+  color: #e5e7eb;
+  color-scheme: dark;
+  font-family: var(--font-sans);
+}
+
+/* Fondo cosmico con halos de color (gradientes radiales fijos al body) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 15% 10%,
+      rgba(168, 85, 247, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 85% 90%,
+      rgba(34, 211, 238, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 30% at 50% 50%,
+      rgba(236, 72, 153, 0.08),
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Glow utility para textos con neon */
+.text-glow-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+.text-glow-violet {
+  color: var(--color-neon-violet);
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+}
+.text-glow-pink {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 12px rgba(236, 72, 153, 0.6);
+}
+
+/* Cristal cyberpunk */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(19, 26, 54, 0.65) 0%,
+    rgba(7, 10, 24, 0.55) 100%
+  );
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 10px 40px -10px rgba(34, 211, 238, 0.15);
+}
+.glass-cyan {
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 10px 40px -10px rgba(34, 211, 238, 0.3);
+}
+
+/* Boton neon */
+.btn-neon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
+  color: #03040a;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+}
+.btn-neon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.55);
+}
+.btn-outline-neon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  color: var(--color-neon-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.05);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn-outline-neon:hover {
+  background: rgba(34, 211, 238, 0.12);
+  border-color: rgba(34, 211, 238, 0.85);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+/* Scrollbar minimalista */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee, #a855f7);
+  border-radius: 6px;
+}
+
+/* Animacion pulse del punto en vivo */
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 16px currentColor;
+  }
+}
+.live-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--color-neon-emerald);
+  color: var(--color-neon-emerald);
+  animation: neon-pulse 1.6s ease-in-out infinite;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 0.5rem;
+}
+
+/* Leaflet override para integrar con tema oscuro */
+.leaflet-container {
+  background: var(--color-space-900) !important;
+}
+.leaflet-tile {
+  filter: brightness(0.55) contrast(1.1) hue-rotate(190deg);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(7, 10, 24, 0.95) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(34, 211, 238, 0.4) !important;
+}
