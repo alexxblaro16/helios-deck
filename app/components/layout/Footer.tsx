@@ -26,7 +26,7 @@ export function Footer() {
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-gray-300 hover:text-cyan-300 transition-colors"
+                className="text-gray-300 hover:text-saber-blue transition-colors"
               >
                 {s.name}
               </a>

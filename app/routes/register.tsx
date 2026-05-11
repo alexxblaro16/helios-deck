@@ -65,7 +65,7 @@ export default function Register({
             required
           />
           {err && (
-            <p className="text-pink-400 text-sm" role="alert">
+            <p className="text-saber-red text-sm" role="alert">
               {err}
             </p>
           )}
@@ -82,7 +82,7 @@ export default function Register({
           {t.auth.switchToLogin}{" "}
           <Link
             to={`/${loaderData.locale}/login`}
-            className="text-cyan-300 hover:underline"
+            className="text-saber-blue hover:underline"
           >
             {t.auth.submitLogin}
           </Link>
@@ -103,7 +103,7 @@ function Field(
       </span>
       <input
         {...rest}
-        className="w-full rounded-lg bg-space-900/80 border border-white/10 px-3 py-2 outline-none focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/20 transition-colors"
+        className="w-full rounded-lg bg-space-900/80 border border-white/10 px-3 py-2 outline-none focus:border-saber-blue/70 focus:ring-2 focus:ring-saber-blue/20 transition-colors"
       />
     </label>
   );

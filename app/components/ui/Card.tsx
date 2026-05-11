@@ -11,11 +11,11 @@ type Props = {
 };
 
 const ACCENT_RING: Record<NonNullable<Props["accent"]>, string> = {
-  cyan: "from-cyan-400/60 to-violet-500/0",
-  violet: "from-violet-500/60 to-pink-500/0",
-  pink: "from-pink-500/60 to-cyan-400/0",
-  amber: "from-amber-400/60 to-pink-500/0",
-  emerald: "from-emerald-400/60 to-cyan-400/0",
+  cyan: "from-saber-blue/60 to-saber-purple/0",
+  violet: "from-saber-purple/60 to-saber-red/0",
+  pink: "from-saber-red/60 to-saber-blue/0",
+  amber: "from-imperial/60 to-saber-red/0",
+  emerald: "from-saber-green/60 to-saber-blue/0",
 };
 
 export function Card({

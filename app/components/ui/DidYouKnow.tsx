@@ -23,7 +23,7 @@ export function DidYouKnow({ title, children, icon = "✨" }: Props) {
       >
         {icon}
       </div>
-      <p className="text-xs uppercase tracking-widest text-cyan-300 mb-1">
+      <p className="text-xs uppercase tracking-widest text-saber-blue mb-1">
         {title}
       </p>
       <p className="text-gray-200 leading-relaxed">{children}</p>

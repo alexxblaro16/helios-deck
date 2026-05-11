@@ -53,7 +53,7 @@ export default function ISS({ loaderData }: Route.ComponentProps) {
   return (
     <div className="container mx-auto px-4 py-10">
       <header className="mb-6">
-        <p className="text-xs uppercase tracking-widest text-emerald-300 font-mono">
+        <p className="text-xs uppercase tracking-widest text-saber-green font-mono">
           OPEN NOTIFY · live every 5s
         </p>
         <h1 className="text-4xl font-extrabold text-glow-cyan mt-1">
@@ -119,17 +119,17 @@ export default function ISS({ loaderData }: Route.ComponentProps) {
             <ul className="text-sm space-y-1 text-gray-300">
               <li>
                 Visibility:{" "}
-                <span className="text-cyan-300">{last?.visibility ?? "—"}</span>
+                <span className="text-saber-blue">{last?.visibility ?? "—"}</span>
               </li>
               <li>
                 Solar latitude:{" "}
-                <span className="text-cyan-300">
+                <span className="text-saber-blue">
                   {last ? last.solarLat.toFixed(2) : "—"}°
                 </span>
               </li>
               <li>
                 Solar longitude:{" "}
-                <span className="text-cyan-300">
+                <span className="text-saber-blue">
                   {last ? last.solarLng.toFixed(2) : "—"}°
                 </span>
               </li>

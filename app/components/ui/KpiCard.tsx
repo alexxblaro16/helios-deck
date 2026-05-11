@@ -15,8 +15,8 @@ const GLOW: Record<NonNullable<Props["glow"]>, string> = {
   cyan: "text-glow-cyan",
   violet: "text-glow-violet",
   pink: "text-glow-pink",
-  amber: "text-amber-300",
-  emerald: "text-emerald-300",
+  amber: "text-imperial",
+  emerald: "text-saber-green",
 };
 
 export function KpiCard({
@@ -41,7 +41,7 @@ export function KpiCard({
         {live && (
           <span className="inline-flex items-center gap-1.5">
             <span className="live-dot" />
-            <span className="text-emerald-300">LIVE</span>
+            <span className="text-saber-green">LIVE</span>
           </span>
         )}
       </div>
@@ -55,9 +55,9 @@ export function KpiCard({
         <p
           className={`mt-2 text-xs ${
             delta.trend === "up"
-              ? "text-emerald-300"
+              ? "text-saber-green"
               : delta.trend === "down"
-                ? "text-pink-400"
+                ? "text-saber-red"
                 : "text-gray-400"
           }`}
         >

@@ -76,7 +76,7 @@ export default function IssTracker({ positions, height = 520 }: Props) {
           <Marker position={[last.lat, last.lng]} icon={issIcon}>
             <Popup>
               <div className="text-sm">
-                <p className="font-bold text-cyan-300">ISS</p>
+                <p className="font-bold text-saber-blue">ISS</p>
                 <p>
                   {last.lat.toFixed(3)}, {last.lng.toFixed(3)}
                 </p>

@@ -62,7 +62,7 @@ export default function Solar({ loaderData }: Route.ComponentProps) {
   return (
     <div className="container mx-auto px-4 py-10">
       <header className="mb-6">
-        <p className="text-xs uppercase tracking-widest text-amber-300 font-mono">
+        <p className="text-xs uppercase tracking-widest text-imperial font-mono">
           NOAA SWPC + NASA DONKI · live
         </p>
         <h1 className="text-4xl font-extrabold text-glow-violet mt-1">

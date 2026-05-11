@@ -5,87 +5,135 @@
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Paleta cyberpunk-space */
-  --color-space-950: #03040a;
-  --color-space-900: #070a18;
-  --color-space-800: #0c1226;
-  --color-space-700: #131a36;
-  --color-space-600: #1d2750;
-  --color-neon-cyan: #22d3ee;
-  --color-neon-violet: #a855f7;
-  --color-neon-pink: #ec4899;
-  --color-neon-amber: #fbbf24;
-  --color-neon-emerald: #34d399;
+  /* Paleta inspirada en Star Wars — colores cinematograficos, no infantiles */
+  --color-space-950: #000004;
+  --color-space-900: #03050f;
+  --color-space-800: #060a1c;
+  --color-space-700: #0a1230;
+  --color-space-600: #131c45;
+
+  /* PRIMARIO — saber violeta (Mace Windu encendido) */
+  --color-saber-blue: #b388ff;
+  --color-saber-blue-glow: rgba(179, 136, 255, 0.65);
+
+  /* SECUNDARIO — magenta fuchsia (nebulosas, hyperdrive) */
+  --color-saber-purple: #e040fb;
+  --color-saber-purple-glow: rgba(224, 64, 251, 0.6);
+
+  /* HIGHLIGHTS — dorado imperial (Tatooine sunset) */
+  --color-imperial: #f5c842;
+  --color-imperial-glow: rgba(245, 200, 66, 0.55);
+
+  /* ALERTAS — rojo Sith */
+  --color-saber-red: #ff1744;
+  --color-saber-red-glow: rgba(255, 23, 68, 0.6);
+
+  /* LIVE — cyan-turquesa (cristalino, sable Ahsoka) */
+  --color-saber-green: #00e5d1;
+  --color-saber-green-glow: rgba(0, 229, 209, 0.6);
+
+  /* Violet profundo — para gradients */
+  --color-saber-violet: #7c4dff;
+
+  /* Beskar / Death Star gray */
+  --color-beskar: #c8c8d0;
 }
 
 html,
 body {
   background-color: var(--color-space-950);
-  color: #e5e7eb;
+  color: #e3e6ee;
   color-scheme: dark;
   font-family: var(--font-sans);
 }
 
-/* Fondo cosmico con halos de color (gradientes radiales fijos al body) */
+/* Fondo cosmico con halos: nebulosa violeta + magenta + dorado lejano */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   background:
     radial-gradient(
-      ellipse 70% 50% at 15% 10%,
-      rgba(168, 85, 247, 0.18),
+      ellipse 70% 55% at 18% 15%,
+      rgba(179, 136, 255, 0.22),
       transparent 60%
     ),
     radial-gradient(
-      ellipse 60% 40% at 85% 90%,
-      rgba(34, 211, 238, 0.18),
+      ellipse 55% 45% at 85% 88%,
+      rgba(224, 64, 251, 0.18),
       transparent 60%
     ),
     radial-gradient(
-      ellipse 40% 30% at 50% 50%,
-      rgba(236, 72, 153, 0.08),
+      ellipse 50% 40% at 50% 50%,
+      rgba(124, 77, 255, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 30% 25% at 92% 12%,
+      rgba(245, 200, 66, 0.08),
       transparent 60%
     );
   pointer-events: none;
   z-index: -2;
 }
 
-/* Glow utility para textos con neon */
-.text-glow-cyan {
-  color: var(--color-neon-cyan);
-  text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+/* Glow utilities: cada uno es una variante del aspecto "haz de sable" */
+.text-glow-blue {
+  color: var(--color-saber-blue);
+  text-shadow: 0 0 14px var(--color-saber-blue-glow);
 }
-.text-glow-violet {
-  color: var(--color-neon-violet);
-  text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+.text-glow-gold {
+  color: var(--color-imperial);
+  text-shadow: 0 0 14px var(--color-imperial-glow);
 }
-.text-glow-pink {
-  color: var(--color-neon-pink);
-  text-shadow: 0 0 12px rgba(236, 72, 153, 0.6);
+.text-glow-red {
+  color: var(--color-saber-red);
+  text-shadow: 0 0 14px var(--color-saber-red-glow);
+}
+.text-glow-green {
+  color: var(--color-saber-green);
+  text-shadow: 0 0 14px var(--color-saber-green-glow);
+}
+.text-glow-purple {
+  color: var(--color-saber-purple);
+  text-shadow: 0 0 14px var(--color-saber-purple-glow);
 }
 
-/* Cristal cyberpunk */
+/* Aliases retro-compatibles con codigo previo */
+.text-glow-cyan {
+  color: var(--color-saber-blue);
+  text-shadow: 0 0 14px var(--color-saber-blue-glow);
+}
+.text-glow-violet {
+  color: var(--color-saber-purple);
+  text-shadow: 0 0 14px var(--color-saber-purple-glow);
+}
+.text-glow-pink {
+  color: var(--color-saber-red);
+  text-shadow: 0 0 14px var(--color-saber-red-glow);
+}
+
+/* Cristal cinematografico tipo HUD de cabina nave */
 .glass {
   background: linear-gradient(
     180deg,
-    rgba(19, 26, 54, 0.65) 0%,
-    rgba(7, 10, 24, 0.55) 100%
+    rgba(10, 18, 48, 0.7) 0%,
+    rgba(3, 5, 15, 0.6) 100%
   );
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(79, 183, 222, 0.22);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 10px 40px -10px rgba(34, 211, 238, 0.15);
+    0 10px 40px -10px rgba(79, 183, 222, 0.18);
 }
 .glass-cyan {
-  border-color: rgba(34, 211, 238, 0.35);
+  border-color: rgba(79, 183, 222, 0.4);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 10px 40px -10px rgba(34, 211, 238, 0.3);
+    0 10px 40px -10px rgba(79, 183, 222, 0.35);
 }
 
-/* Boton neon */
+/* Boton neon: gradiente violeta -> magenta */
 .btn-neon {
   position: relative;
   display: inline-flex;
@@ -95,16 +143,16 @@ body::before {
   border-radius: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
-  color: #03040a;
+  background: linear-gradient(135deg, #b388ff 0%, #e040fb 100%);
+  color: #ffffff;
   border: none;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 24px rgba(179, 136, 255, 0.45);
 }
 .btn-neon:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 30px rgba(168, 85, 247, 0.55);
+  box-shadow: 0 0 36px rgba(224, 64, 251, 0.6);
 }
 .btn-outline-neon {
   display: inline-flex;
@@ -113,19 +161,19 @@ body::before {
   padding: 0.55rem 1.1rem;
   border-radius: 0.6rem;
   font-weight: 600;
-  color: var(--color-neon-cyan);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  background: rgba(34, 211, 238, 0.05);
+  color: var(--color-saber-blue);
+  border: 1px solid rgba(79, 183, 222, 0.45);
+  background: rgba(79, 183, 222, 0.05);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 .btn-outline-neon:hover {
-  background: rgba(34, 211, 238, 0.12);
-  border-color: rgba(34, 211, 238, 0.85);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  background: rgba(79, 183, 222, 0.12);
+  border-color: rgba(79, 183, 222, 0.85);
+  box-shadow: 0 0 18px rgba(79, 183, 222, 0.4);
 }
 
-/* Scrollbar minimalista */
+/* Scrollbar */
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -134,11 +182,11 @@ body::before {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #22d3ee, #a855f7);
+  background: linear-gradient(180deg, #b388ff, #e040fb);
   border-radius: 6px;
 }
 
-/* Animacion pulse del punto en vivo */
+/* Punto en vivo pulsando — sable encendiendose */
 @keyframes neon-pulse {
   0%,
   100% {
@@ -146,8 +194,8 @@ body::before {
     box-shadow: 0 0 8px currentColor;
   }
   50% {
-    opacity: 0.5;
-    box-shadow: 0 0 16px currentColor;
+    opacity: 0.55;
+    box-shadow: 0 0 18px currentColor;
   }
 }
 .live-dot {
@@ -155,8 +203,8 @@ body::before {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 9999px;
-  background: var(--color-neon-emerald);
-  color: var(--color-neon-emerald);
+  background: var(--color-saber-green);
+  color: var(--color-saber-green);
   animation: neon-pulse 1.6s ease-in-out infinite;
 }
 
@@ -181,16 +229,16 @@ body::before {
   border-radius: 0.5rem;
 }
 
-/* Leaflet override para integrar con tema oscuro */
+/* Leaflet integrado con el modo cabina-nave (tono violeta) */
 .leaflet-container {
   background: var(--color-space-900) !important;
 }
 .leaflet-tile {
-  filter: brightness(0.55) contrast(1.1) hue-rotate(190deg);
+  filter: brightness(0.5) contrast(1.15) hue-rotate(245deg) saturate(0.85);
 }
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: rgba(7, 10, 24, 0.95) !important;
-  color: #e5e7eb !important;
-  border: 1px solid rgba(34, 211, 238, 0.4) !important;
+  background: rgba(3, 5, 15, 0.95) !important;
+  color: #e3e6ee !important;
+  border: 1px solid rgba(79, 183, 222, 0.45) !important;
 }

@@ -40,7 +40,7 @@ export function DonkiTimeline({ flares, cmes }: Props) {
   }
 
   return (
-    <ol className="relative border-l-2 border-violet-500/30 pl-6 space-y-4">
+    <ol className="relative border-l-2 border-saber-purple/30 pl-6 space-y-4">
       {items.map((item, idx) => (
         <motion.li
           key={
@@ -91,7 +91,7 @@ export function DonkiTimeline({ flares, cmes }: Props) {
                 {new Date(item.cme.startTime).toLocaleString()}
               </p>
               <p className="text-base">
-                <span className="text-violet-300 font-semibold">
+                <span className="text-saber-purple/80 font-semibold">
                   Coronal mass ejection
                 </span>{" "}
                 {item.cme.speed && (

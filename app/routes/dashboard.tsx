@@ -82,7 +82,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         className="flex flex-wrap items-end justify-between gap-3 mb-8"
       >
         <div>
-          <p className="text-xs uppercase tracking-widest text-cyan-300 font-mono">
+          <p className="text-xs uppercase tracking-widest text-saber-blue font-mono">
             {t.auth.welcomeBack}, {loaderData.user.name}
           </p>
           <h1 className="text-4xl font-extrabold text-glow-cyan mt-1">
@@ -189,7 +189,7 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
           <div className="pt-3 text-right">
             <Link
               to={`/${locale}/earthquakes`}
-              className="text-cyan-300 text-sm hover:underline"
+              className="text-saber-blue text-sm hover:underline"
               prefetch="intent"
             >
               {t.dashboard.seeMore} →
@@ -204,31 +204,31 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
           <ul className="text-sm space-y-1.5 text-gray-300">
             <li>
               {t.common.latitude}:{" "}
-              <span className="text-cyan-300 font-mono">
+              <span className="text-saber-blue font-mono">
                 {iss?.lat.toFixed(3) ?? "—"}
               </span>
             </li>
             <li>
               {t.common.longitude}:{" "}
-              <span className="text-cyan-300 font-mono">
+              <span className="text-saber-blue font-mono">
                 {iss?.lng.toFixed(3) ?? "—"}
               </span>
             </li>
             <li>
               {t.common.speed}:{" "}
-              <span className="text-cyan-300 font-mono">
+              <span className="text-saber-blue font-mono">
                 {iss?.velocityKmh.toFixed(0) ?? "—"} km/h
               </span>
             </li>
             <li>
               Visibility:{" "}
-              <span className="text-cyan-300">{iss?.visibility ?? "—"}</span>
+              <span className="text-saber-blue">{iss?.visibility ?? "—"}</span>
             </li>
           </ul>
           <div className="pt-3 text-right">
             <Link
               to={`/${locale}/iss`}
-              className="text-cyan-300 text-sm hover:underline"
+              className="text-saber-blue text-sm hover:underline"
               prefetch="intent"
             >
               {t.dashboard.seeMore} →
