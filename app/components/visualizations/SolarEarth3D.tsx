@@ -11,6 +11,10 @@ import {
   type PlanetId,
 } from "../../data/planets";
 
+// Ref compartido para que cada planeta deje su posicion mundial accesible
+// al CameraRig — asi la camara puede seguir al planeta en su orbita.
+type PositionsRef = React.MutableRefObject<Partial<Record<BodyId, THREE.Vector3>>>;
+
 /**
  * Sistema solar interactivo: 8 planetas + Sol + asteroides + lunas.
  * - Cada planeta es clicable y devuelve su id al componente padre.
@@ -247,19 +251,25 @@ function TexturedPlanet({
   isSelected,
   onClick,
   isEarth,
+  positionsRef,
 }: {
   cfg: PlanetData;
   isSelected: boolean;
   onClick: (id: BodyId) => void;
   isEarth: boolean;
+  positionsRef: PositionsRef;
 }) {
   const orbitRef = useRef<THREE.Group>(null);
   const planetRef = useRef<THREE.Mesh>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
-  const positionRef = useRef(new THREE.Vector3());
 
   const texture = useTexture(cfg.textureUrl as string);
   const cloudsTex = isEarth ? useTexture(URL_EARTH_CLOUDS) : null;
+
+  // Inicializamos el slot del planeta en el ref compartido una sola vez
+  if (!positionsRef.current[cfg.id]) {
+    positionsRef.current[cfg.id] = new THREE.Vector3();
+  }
 
   useFrame((_, delta) => {
     if (orbitRef.current) {
@@ -268,9 +278,9 @@ function TexturedPlanet({
     if (planetRef.current) planetRef.current.rotation.y += delta * 0.55;
     if (cloudsRef.current) cloudsRef.current.rotation.y += delta * 0.78;
 
-    // Actualizamos posicion mundial para que el padre pueda mover camara
-    if (planetRef.current) {
-      planetRef.current.getWorldPosition(positionRef.current);
+    // Posicion mundial actual del planeta — la usa el CameraRig
+    if (planetRef.current && positionsRef.current[cfg.id]) {
+      planetRef.current.getWorldPosition(positionsRef.current[cfg.id]!);
     }
   });
 
@@ -380,29 +390,42 @@ function TexturedPlanet({
 }
 
 // === Camera rig — mueve camara suavemente al planeta seleccionado ===
-function CameraRig({ selectedId }: { selectedId: BodyId | null }) {
+function CameraRig({
+  selectedId,
+  positionsRef,
+}: {
+  selectedId: BodyId | null;
+  positionsRef: PositionsRef;
+}) {
   const { camera } = useThree();
   const target = useRef(new THREE.Vector3(0, 0, 0));
   const desiredPos = useRef(new THREE.Vector3(0, 5, 13));
 
   useFrame(() => {
     if (selectedId === "sun") {
-      // Aproxima al Sol, manteniendo distancia para verlo completo
+      // Vista cercana del Sol — el Sol no orbita, posicion fija
       desiredPos.current.set(0, 2.5, 5.5);
       target.current.set(0, 0, 0);
     } else if (selectedId) {
       const planet = PLANETS.find((p) => p.id === selectedId);
-      if (planet) {
-        const dist = planet.radius * 8 + 1.5;
-        const planetX = planet.orbit;
-        desiredPos.current.set(planetX + dist * 0.4, dist * 0.45, dist);
-        target.current.set(planetX, 0, 0);
+      const pos = positionsRef.current[selectedId];
+      if (planet && pos) {
+        // Distancia proporcional al radio del planeta
+        const dist = planet.radius * 8 + 1.8;
+        // Offset relativo al planeta — la camara persigue al planeta
+        // manteniendo este offset, asi orbita con el.
+        desiredPos.current.set(
+          pos.x + dist * 0.55,
+          dist * 0.5,
+          pos.z + dist * 0.85,
+        );
+        target.current.copy(pos);
       }
     } else {
       desiredPos.current.set(0, 5, 13);
       target.current.set(0, 0, 0);
     }
-    camera.position.lerp(desiredPos.current, 0.04);
+    camera.position.lerp(desiredPos.current, 0.06);
     camera.lookAt(target.current);
   });
 
@@ -411,6 +434,13 @@ function CameraRig({ selectedId }: { selectedId: BodyId | null }) {
 
 // === Escena principal ===
 function SolarScene({ selectedId, onSelect }: Props) {
+  // Ref compartido con la posicion mundial actual de cada cuerpo.
+  // Cada TexturedPlanet la actualiza en su useFrame; el CameraRig la lee
+  // para que la camara persiga al planeta mientras orbita.
+  const positionsRef = useRef<Partial<Record<BodyId, THREE.Vector3>>>({
+    sun: new THREE.Vector3(0, 0, 0),
+  });
+
   return (
     <>
       <color attach="background" args={["#000004"]} />
@@ -454,13 +484,14 @@ function SolarScene({ selectedId, onSelect }: Props) {
             isSelected={selectedId === p.id}
             onClick={onSelect}
             isEarth={p.id === "earth"}
+            positionsRef={positionsRef}
           />
         </Suspense>
       ))}
 
       <AsteroidBelt inner={6.4} outer={7.1} count={420} />
 
-      <CameraRig selectedId={selectedId} />
+      <CameraRig selectedId={selectedId} positionsRef={positionsRef} />
 
       <OrbitControls
         enablePan={false}
